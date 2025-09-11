@@ -1,7 +1,5 @@
 package org.example.teamcitytesting
 
-import jdk.internal.util.jar.JarIndex
-
 class ArrayListCustom<T> {
     private var data = arrayOfNulls<Any>(2)
     private var size = 0
@@ -32,7 +30,9 @@ class ArrayListCustom<T> {
         if (index < 0 || index >= size) {
             throw IndexOutOfBoundsException("Index $index is bigger than size")
         }
-        return println(data[index]) as T
+        val element = data[index] as T
+        println(element)
+        return element
     }
 
     //remove on given index
@@ -47,13 +47,22 @@ class ArrayListCustom<T> {
         size--
     }
 
+    //set element on index
+    fun set(index: Int, value: T) {
+        if (index < 0 || index >= size) {
+            throw IndexOutOfBoundsException("Index $index is bigger than size")
+        }
+        data[index] = value
+    }
+
     //size of an array
-    fun size() {
+    fun size(): Int {
         var counter = 0;
         for (i in 0 until size)   {
             counter++
         }
         println(counter)
+        return counter
     }
 
     //print all array
