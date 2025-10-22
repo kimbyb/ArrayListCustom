@@ -1,11 +1,11 @@
 package org.example.teamcitytesting
 
-class ArrayListCustom<T> {
+class ArrayListCustom<T>: ArrayListInterface<T> {
     private var data = arrayOfNulls<Any>(2)
     private var size = 0
 
     //resize array
-    private fun grow() {
+    override fun grow() {
         val newCapacity = data.size * 2;
         val newArray = arrayOfNulls<Any>(newCapacity)
 
@@ -17,7 +17,7 @@ class ArrayListCustom<T> {
     }
 
     //add an element to the end
-    fun add(element: T) {
+    override fun add(element: T) {
         if (size == data.size) {
             grow();
         }
@@ -26,7 +26,7 @@ class ArrayListCustom<T> {
     }
 
     //get an element on index
-    fun get(index: Int): T {
+    override fun get(index: Int): T {
         if (index < 0 || index >= size) {
             throw IndexOutOfBoundsException("Index $index is bigger than size")
         }
@@ -36,7 +36,7 @@ class ArrayListCustom<T> {
     }
 
     //remove on given index
-    fun removeOnIndex(index: Int) {
+    override fun removeOnIndex(index: Int) {
         if (index < 0 || index >= size) {
             throw IndexOutOfBoundsException("Index $index is bigger than size")
         }
@@ -48,7 +48,7 @@ class ArrayListCustom<T> {
     }
 
     //set element on index
-    fun set(index: Int, value: T) {
+    override fun set(index: Int, value: T) {
         if (index < 0 || index >= size) {
             throw IndexOutOfBoundsException("Index $index is bigger than size")
         }
@@ -56,7 +56,7 @@ class ArrayListCustom<T> {
     }
 
     //size of an array
-    fun size(): Int {
+    override fun size(): Int {
         var counter = 0;
         for (i in 0 until size)   {
             counter++
@@ -66,7 +66,7 @@ class ArrayListCustom<T> {
     }
 
     //print all array
-    fun display() {
+    override fun display() {
         for (i in 0 until size) {
             print("${data[i]} ")
         }
